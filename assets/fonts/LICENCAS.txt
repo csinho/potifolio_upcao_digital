@@ -1,0 +1,6 @@
+Fontes hospedadas neste site (subconjunto latino, woff2, baixadas do Google Fonts):
+
+- Bricolage Grotesque: Copyright 2022 The Bricolage Grotesque Project Authors.
+  Licença: SIL Open Font License 1.1 (https://openfontlicense.org)
+- Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter).
+  Licença: SIL Open Font License 1.1 (https://openfontlicense.org)
