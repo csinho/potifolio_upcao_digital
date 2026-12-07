@@ -603,3 +603,5 @@ p { text-wrap: pretty; }
 @media (prefers-contrast: more) {
   :root { --text-muted: #2f2a36; --on-dark-muted: #d6d0df; --line: rgb(15 12 20 / 0.4); --line-dark: rgb(244 241 236 / 0.45); }
 }
+/* caixa escondida que só robô marca (anti-spam do formulário) */
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

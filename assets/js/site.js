@@ -73,8 +73,8 @@
     toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 4200);
   }
 
-  /* 7. Formulário de contato (EmailJS: mesmas chaves do site anterior) */
-  if (window.emailjs) window.emailjs.init('0z2AZbb77vvASX_tO');
+  /* 7. Formulário de contato (Web3Forms: entrega em emerson@upcaodigital.com.br, sem servidor nosso) */
+  var WEB3FORMS_KEY = '0215434d-50c7-40be-a130-d1087868586b';
   var form = document.getElementById('contact-form');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -83,10 +83,11 @@
       var email = form.elements['f-email'].value.trim();
       var projectType = form.elements['f-type'].value;
       var message = form.elements['f-message'].value.trim();
+      var trap = form.elements['botcheck'];
 
+      if (trap && trap.checked) return; // robô marcou a caixa escondida
       if (!name || !email || !message) { showToast('Preencha nome, e-mail e a mensagem.', 'error'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Esse e-mail não parece válido. Confere?', 'error'); return; }
-      if (!window.emailjs) { showToast('Não consegui enviar agora. Fala com a gente pelo WhatsApp.', 'error'); return; }
 
       var btn = form.querySelector('button[type="submit"]');
       var label = btn.querySelector('span');
@@ -94,19 +95,28 @@
       btn.disabled = true;
       label.textContent = 'Enviando…';
 
-      var timeStr = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-      window.emailjs.send('service_cdl8wra', 'template_dpthiii', {
-        from_name: name,
-        from_email: email,
-        project_type: projectType || 'Não especificado',
-        message: message,
-        time: timeStr,
-        to_email: 'emerson@upcaodigital.com.br'
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: 'Novo contato pelo site: ' + name,
+          from_name: 'Site Upção Digital',
+          replyto: email,
+          'Nome': name,
+          'E-mail': email,
+          'Tipo de projeto': projectType || 'Não especificado',
+          'Mensagem': message
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.success) throw new Error((data && data.message) || ('HTTP ' + res.status));
+        });
       }).then(function () {
         showToast('Mensagem enviada. A gente responde em breve!', 'success');
         form.reset();
       }, function (err) {
-        console.error('Erro ao enviar e-mail:', err);
+        console.error('Erro ao enviar a mensagem:', err);
         showToast('Não deu para enviar. Tenta de novo ou chama no WhatsApp.', 'error');
       }).then(function () {
         btn.disabled = false;
