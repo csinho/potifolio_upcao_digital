@@ -101,7 +101,7 @@
         project_type: projectType || 'Não especificado',
         message: message,
         time: timeStr,
-        to_email: 'suporteupcao@gmail.com'
+        to_email: 'emerson@upcaodigital.com.br'
       }).then(function () {
         showToast('Mensagem enviada. A gente responde em breve!', 'success');
         form.reset();
